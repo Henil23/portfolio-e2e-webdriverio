@@ -1,5 +1,5 @@
 {
-  "name": "portfolio-e2e",
+  "name": "portfolio-e2e-webdriverio",
   "version": "1.0.0",
   "description": "WebdriverIO end-to-end tests for patelhenil.com",
   "scripts": {

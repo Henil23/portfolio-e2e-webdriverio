@@ -1,10 +1,15 @@
-# portfolio-e2e
+# portfolio-e2e-webdriverio
 
-End-to-end tests for my portfolio, [patelhenil.com](https://patelhenil.com), written with
-**WebdriverIO**, **Mocha** and the **page object pattern**, and run in **GitHub Actions** on
-headless Chrome.
+End-to-end tests for my portfolio, [patelhenil.com](https://patelhenil.com).
 
-It is deliberately small: 18 tests in 5 spec files, one page object, one config file.
+**What:** 18 automated browser tests that check the portfolio works and stays accessible on
+desktop and mobile.
+
+**Why:** to apply UI test automation to a real site I own, and catch regressions
+automatically instead of clicking through the site by hand after every change.
+
+**How:** WebdriverIO + Mocha, one page object, explicit waits instead of sleeps, a screenshot
+on every failure, and a single retry in CI only. GitHub Actions runs it on headless Chrome.
 
 ## What it checks
 
@@ -16,12 +21,26 @@ It is deliberately small: 18 tests in 5 spec files, one page object, one config 
 | `mobile.e2e.js` | At 390×844: desktop nav hidden, hamburger shown; menu opens, `aria-expanded` flips, menu closes after a tap; no sideways scroll. |
 | `quality.e2e.js` | No serious/critical WCAG 2 A/AA violations from axe-core; page loads within a basic time budget. |
 
-## Run it
+## Setup
 
 Needs Node 20+ and Chrome.
 
 ```bash
+git clone https://github.com/Henil23/portfolio-e2e-webdriverio.git
+cd portfolio-e2e-webdriverio
 npm ci                                   # install exact versions from package-lock.json
+```
+
+If you're starting from the downloaded files instead of the repo, the CI workflow has to be
+moved into place first. GitHub only runs workflows from `.github/workflows/`:
+
+```bash
+mkdir -p .github/workflows && mv e2e.yml .github/workflows/
+```
+
+## Run it
+
+```bash
 npm test                                 # headless, against https://patelhenil.com
 HEADED=1 npm test                        # watch the browser
 BASE_URL=http://localhost:3000 npm test  # against a local `next dev` / `next start`
