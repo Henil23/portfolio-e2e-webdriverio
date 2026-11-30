@@ -1,0 +1,23 @@
+{
+  "name": "portfolio-e2e",
+  "version": "1.0.0",
+  "description": "WebdriverIO end-to-end tests for patelhenil.com",
+  "scripts": {
+    "test": "wdio run ./wdio.conf.js",
+    "test:local": "BASE_URL=http://localhost:3000 wdio run ./wdio.conf.js"
+  },
+  "author": "Henil Patel",
+  "license": "MIT",
+  "devDependencies": {
+    "@wdio/cli": "^10.2.0",
+    "@wdio/globals": "^10.2.0",
+    "@wdio/local-runner": "^10.2.0",
+    "@wdio/mocha-framework": "^10.2.0",
+    "@wdio/spec-reporter": "^10.2.0",
+    "axe-core": "^4.14.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}

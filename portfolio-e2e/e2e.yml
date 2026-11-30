@@ -1,0 +1,45 @@
+name: E2E tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Run every morning too, so a broken live site is caught even when this repo doesn't change.
+  schedule:
+    - cron: '0 12 * * *' # 12:00 UTC = 7 AM Eastern (standard time)
+  # Adds a "Run workflow" button, with an optional URL to test (e.g. a preview deploy).
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: 'Site to test'
+        default: 'https://patelhenil.com'
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # npm ci installs exactly what package-lock.json says, so CI matches local runs.
+      - run: npm ci
+
+      # ubuntu-latest already has Chrome. WebdriverIO fetches the matching ChromeDriver.
+      # CI=true is set by GitHub, which turns on headless mode and one retry (see wdio.conf.js).
+      - run: npm test
+        env:
+          BASE_URL: ${{ inputs.base_url || 'https://patelhenil.com' }}
+
+      - name: Upload failure screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: screenshots/
+          if-no-files-found: ignore
